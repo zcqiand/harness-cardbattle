@@ -10,3 +10,4 @@ build-web/
 # suite 门禁运行产物
 .state/
 tests/*.uid
+__pycache__/

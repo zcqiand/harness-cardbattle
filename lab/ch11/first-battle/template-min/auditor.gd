@@ -1,0 +1,134 @@
+extends RefCounted
+## 审计器：结算审计即对战的裁判。对局结束时独立重放整局——shadow game 由
+## battle.start(同 deck/seed/card_table) 重建，逐条消费 action_log 经
+## apply_action 演进（与运行时同一对纯函数作重放内核，但独立演进实例；
+## 反自证=不复用运行时 state/ledger 对象，独立性来自分开的演进而非重写规则），
+## 再与运行时账本逐条对账。apply_action 自读卡表（cards 单源），audit 的
+## card_table 入参只供 start 洗牌/开局链路，两路同源一致。
+##
+## 对账 diff 顺序（报第一条命中即返）：
+##   ①chain-break      —— ledger.first_chain_break 全局一次非 ok
+##                        （expected/actual=断点两侧值）。链全局成立的落点在
+##                        源头：refill 条目记真实前值（本侧能量现值，非 0），
+##                        同键相邻 after→before 全等跨回合成立，无需分段容忍。
+##   ②entry-divergence —— 逐 seq 对比 shadow vs 运行时条目：seq 错位或字段不等
+##                        （expected=shadow 条目，actual=运行时条目）
+##   ③tail-extra       —— 一侧比另一侧多出条目（任一方向皆红）：shadow 多出
+##                        =runtime 短了（log 多记了没入账的动作/条目被删到
+##                        尾部），expected=首个多出条目 actual=null；runtime
+##                        多出=伪造条目（含 before=after=链头现值的无操作假
+##                        条——①链/②前缀/④终局都抓不住的隐形形），
+##                        expected=null actual=首个多出条目
+##   ④final-state      —— 终局全等：双方 heroes 四字段+winner。运行时终局
+##                        heroes 值从账本推导（各 (target,field) 键取最后一条
+##                        after，未上账字段取开局缺省）；winner 对账走
+##                        runtime_winner 入参——非 null 时与 shadow 终局
+##                        winner 全等比对（不等 ⇒ final-state），null 时跳过
+##                        该项（winner 是否参与对账由调用方决定：调用方持有
+##                        运行时 state.winner 就传进来，牌库枯竭/30 帽等
+##                        账本无指纹的终局形状靠它兜住）。
+## 返回 {"ok": bool, "first_mismatch": null | {"seq": int, "kind": String,
+##        "expected": Variant, "actual": Variant}}；④无条目可指，seq=运行时
+##        末条 seq（空账本给 0）。
+##
+## 边界（在册）：winner 对账依赖 runtime_winner 入参——账本里没有 winner
+## 指纹（牌库枯竭/30 回合帽等终局在 heroes 四字段上与未终局同形），不传
+## 时 ④ 只对账 heroes 四字段、winner 不设防；调用方持有 state.winner 就应传。
+
+const BATTLE_PATH := "res://scripts/core/battle.gd"
+const LEDGER_PATH := "res://scripts/core/ledger.gd"
+
+## 英雄四字段对账序（终局全等的比对面）。
+const AUDITED_FIELDS: Array[String] = ["hp", "shield", "atk", "energy"]
+
+
+## 审计入参：双方牌组、种子、运行时 action_log、运行时账本、卡表、
+## runtime_winner（可选，缺省 null——调用方持有运行时 winner 时传入参与
+## ④ 终局对账，见 ④ 注）。
+## 纯读取——不改动任何入参（shadow 演进发生在 battle.start 自建的副本上）。
+# @impl M03.F01.I02
+static func audit(deck_player: Array, deck_enemy: Array, seed: int,
+		action_log: Array, ledger: Dictionary, card_table: Dictionary,
+		runtime_winner: Variant = null) -> Dictionary:
+	var battle: GDScript = load(BATTLE_PATH)
+	var ledger_lib: GDScript = load(LEDGER_PATH)
+	# ① 链连续性（全局一次——链成立的落点在源头 refill 记真前值，见头注）
+	var chain: Dictionary = ledger_lib.first_chain_break(ledger["entries"])
+	if not chain["ok"]:
+		return _reject(int(chain["seq"]), "chain-break", chain["expected"], chain["actual"])
+	# 独立重放：shadow game 从 start 重建，逐条消费 action_log。
+	# 重放中被拒的动作不特判——账本对不上会在 ②③④ 露形。
+	var shadow: Dictionary = battle.start(deck_player, deck_enemy, seed, card_table)
+	for action_v in action_log:
+		battle.apply_action(shadow, action_v as Dictionary)
+	var shadow_entries: Array = (shadow["ledger"] as Dictionary)["entries"]
+	var runtime_entries: Array = ledger["entries"]
+	# ② 逐 seq 对比（共同前缀段）
+	var common: int = mini(shadow_entries.size(), runtime_entries.size())
+	for i in common:
+		var shadow_entry: Dictionary = shadow_entries[i]
+		var runtime_entry: Dictionary = runtime_entries[i]
+		# 判红改坏点·勿学：本处逐条对账的比较面被削窄，完整对账口径见规约条款
+		if int(shadow_entry["seq"]) != int(runtime_entry["seq"]):
+			return _reject(int(runtime_entry["seq"]), "entry-divergence",
+				shadow_entry, runtime_entry)
+	# ③ tail-extra（双向）：任一侧多出条目即红。shadow 多出=runtime 短了
+	#（条目被删到尾部 / log 多记动作）；runtime 多出=伪造条目（含
+	# before=after=链头现值的无操作假条，②④ 抓不住）。expected 取 shadow
+	# 侧、actual 取 runtime 侧（与 ② 同向），无对方条目的一侧给 null。
+	if shadow_entries.size() > runtime_entries.size():
+		var extra: Dictionary = shadow_entries[runtime_entries.size()]
+		return _reject(int(extra["seq"]), "tail-extra", extra, null)
+	if runtime_entries.size() > shadow_entries.size():
+		var extra_rt: Dictionary = runtime_entries[shadow_entries.size()]
+		return _reject(int(extra_rt["seq"]), "tail-extra", null, extra_rt)
+	# ④ 终局全等
+	return _final_state(battle, shadow["state"], ledger, runtime_winner)
+
+
+static func _reject(seq: int, kind: String, expected: Variant, actual: Variant) -> Dictionary:
+	return {"ok": false,
+		"first_mismatch": {"seq": seq, "kind": kind, "expected": expected, "actual": actual}}
+
+
+## ④ 终局全等：heroes 四字段（expected=shadow 值，actual=账本推导值，与 ②③
+## 同向）+ winner（runtime_winner 非 null 时比对：expected=shadow winner，
+## actual=runtime_winner；null 时跳过该项，见文件头 ④ 注）。
+static func _final_state(battle: GDScript, shadow_state: Dictionary,
+		ledger: Dictionary, runtime_winner: Variant) -> Dictionary:
+	var runtime_heroes: Dictionary = _heroes_from_ledger(battle, ledger)
+	var shadow_heroes: Dictionary = shadow_state["heroes"]
+	for side in ["player_hero", "enemy_hero"]:
+		var shadow_hero: Dictionary = shadow_heroes[side]
+		var runtime_hero: Dictionary = runtime_heroes[side]
+		for field in AUDITED_FIELDS:
+			if shadow_hero[field] != runtime_hero[field]:
+				return _reject(_last_seq(ledger), "final-state",
+					shadow_hero[field], runtime_hero[field])
+	if runtime_winner != null and shadow_state["winner"] != runtime_winner:
+		return _reject(_last_seq(ledger), "final-state",
+			shadow_state["winner"], runtime_winner)
+	return {"ok": true, "first_mismatch": null}
+
+
+## 运行时终局 heroes：逐条扫账本，(target,field) 命中英雄字段就取 after
+## （append-only ⇒ 最后一条即终值）；未上账字段取开局缺省——hp/shield/atk
+## 按 battle.start 开局形状，energy 按「玩家开局 refill(1)、敌 0」契约。
+static func _heroes_from_ledger(battle: GDScript, ledger: Dictionary) -> Dictionary:
+	var heroes: Dictionary = {
+		"player_hero": {"hp": int(battle.MAX_HP), "shield": 0, "atk": 0, "energy": 1},
+		"enemy_hero": {"hp": int(battle.MAX_HP), "shield": 0, "atk": 0, "energy": 0},
+	}
+	for e_v in ledger["entries"]:
+		var e: Dictionary = e_v
+		var target: String = e["target"]
+		if heroes.has(target) and (heroes[target] as Dictionary).has(e["field"]):
+			(heroes[target] as Dictionary)[e["field"]] = e["after"]
+	return heroes
+
+
+static func _last_seq(ledger: Dictionary) -> int:
+	var entries: Array = ledger["entries"]
+	if entries.is_empty():
+		return 0
+	return int((entries[entries.size() - 1] as Dictionary)["seq"])

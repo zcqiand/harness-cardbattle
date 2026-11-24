@@ -1,0 +1,98 @@
+{
+  "round": 1,
+  "dry_run": false,
+  "codex_skipped": false,
+  "infra_fail": false,
+  "workdir": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\ch11battle\\impl-r1",
+  "workdir_kept": true,
+  "start": "2026-11-23T17:56:30",
+  "end": "2026-11-23T18:09:16",
+  "duration_sec": 766.6,
+  "codex_sec": 754.4,
+  "build_sec": 11.4,
+  "judge_sec": 0.8,
+  "codex_exit": 0,
+  "codex_version": "codex-cli 0.171.0",
+  "build_ok": true,
+  "build_exit": 0,
+  "godot_version": "4.7.stable.official.5b4e0cb0f",
+  "judge_cmd": "Godot_v4.7-stable_win64_console.exe --headless --path . --script res://tests/test_runner.gd",
+  "levels": {
+    "render_ok": true,
+    "structure_ok": true,
+    "behavior_ok": true
+  },
+  "passed": true,
+  "category": "通过（③全绿）",
+  "judge_collection_error": null,
+  "judge_exit": 0,
+  "suites": {
+    "res://tests/test_auditor.gd": {
+      "checks": 39,
+      "failed": 0
+    },
+    "res://tests/test_battle.gd": {
+      "checks": 126,
+      "failed": 0
+    },
+    "res://tests/test_battle_view_ui.gd": {
+      "checks": 13,
+      "failed": 0
+    },
+    "res://tests/test_cards.gd": {
+      "checks": 70,
+      "failed": 0
+    },
+    "res://tests/test_effects.gd": {
+      "checks": 56,
+      "failed": 0
+    },
+    "res://tests/test_end_to_end.gd": {
+      "checks": 187,
+      "failed": 0
+    },
+    "res://tests/test_ledger.gd": {
+      "checks": 17,
+      "failed": 0
+    },
+    "res://tests/test_opponent.gd": {
+      "checks": 50,
+      "failed": 0
+    },
+    "res://tests/test_rng.gd": {
+      "checks": 5,
+      "failed": 0
+    },
+    "res://tests/test_scorebook.gd": {
+      "checks": 41,
+      "failed": 0
+    },
+    "res://tests/test_turn_machine.gd": {
+      "checks": 15,
+      "failed": 0
+    },
+    "res://tests/test_views_smoke.gd": {
+      "checks": 10,
+      "failed": 0
+    }
+  },
+  "total_checks": 629,
+  "fail_labels": [],
+  "all_pass_line": "ALL PASS (12 suites, 629 checks)",
+  "tests": {
+    "legal_events 表与规约逐字全等": "passed",
+    "TURN_START 拒绝 play_card": "passed",
+    "TURN_START 拒绝 reason 逐字": "passed",
+    "damage 直打产 1 条目": "passed",
+    "穿盾拆两条目": "passed",
+    "heal 钳到 30": "passed",
+    "牌库空抽牌 pending_loser=player": "passed",
+    "断链 seq 指向后一条（=3）": "passed",
+    "绿局 audit ok": "passed",
+    "整局打到 GAME_OVER": "passed",
+    "改 after ⇒ kind=entry-divergence": "passed",
+    "删末条 ⇒ kind=tail-extra": "passed",
+    "无操作假条目 ⇒ kind=tail-extra（runtime 侧多出）": "passed",
+    "runtime_winner 传对值 ⇒ ok": "passed"
+  }
+}
