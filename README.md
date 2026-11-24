@@ -27,3 +27,19 @@
 web-only 变体（tag push → Godot headless 导出静态产物 → nginx:alpine 容器），五件套照 harness-jumper 形状，端口 5311 / `https://hcardbattle.xiangru.uk`，细节见 `deploy/harness-cardbattle.sh` 与 `.github/workflows/ci.yml`。
 
 工程纪律见 [CLAUDE.md](CLAUDE.md)。
+
+## 配套书籍及章节映射
+
+> 同一案例仓后续接入其他书籍时，在此节下新增书籍小节。
+
+### 书一《Harness 工程：Codex 智能游戏开发入门》
+
+- 书稿定位：xr-know-022，第 11、15、17 章正文代码块挂本仓 `source=` 锚点
+- 配套版本：`v0.1.5-20261120`（registry 冻结 tag，代码以此为准）
+
+| 章 | 章题 | 对应源文件 |
+| :--- | :--- | :--- |
+| 11 | 卡牌对战 | `scripts/menu_view.gd` + `scripts/battle_view.gd` + `scripts/core/battle.gd` + `scripts/core/cards.gd` + `scripts/core/effects.gd` + `scripts/core/ledger.gd` + `scripts/core/turn_machine.gd` + `scripts/core/rng.gd` + `scripts/result_view.gd` + `scripts/scorebook.gd` + `scripts/file_storage.gd` |
+| 15 | 策略 AI 对手 | `scripts/menu_view.gd` + `scripts/core/opponent.gd` + `scripts/core/auditor.gd` + `scripts/result_view.gd` |
+| 17 | 综合项目 | `scripts/core/opponent.gd` + `scripts/core/auditor.gd` |
+
