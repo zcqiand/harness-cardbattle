@@ -1,6 +1,6 @@
 # harness-cardbattle
 
-[简体中文](README.md) | 繁體中文 | [English](README.en.md) | [日本語](README.ja.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文 | [日本語](README.ja.md)
 
 書《Harness 工程：Codex 智慧遊戲開發入門》（xr-know-022）配套倉——Godot 卡牌對戰遊戲（結算審計即對戰）。
 
