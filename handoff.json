@@ -1,0 +1,380 @@
+{
+  "_schema": "code-suite-handoff v1",
+  "_note": "写书的事实底，非逐字引用源。book 引用该 tag 的终态文件(带 source=)；此清单供作者对账建造顺序。",
+  "project": "harness-cardbattle",
+  "tag": "v0.1.5-20261120",
+  "stack": "generic",
+  "gate_proof": {
+    "tag": "v0.1.5-20261120",
+    "checked_at": "2026-11-20T06:57:17+00:00",
+    "verified": true,
+    "all_green": true,
+    "method": "gate.py --all",
+    "gate_command": "D:\\qiand-life\\1-projects\\xr-code-suite\\scripts\\gate.py -p harness-cardbattle"
+  },
+  "function_tree": [
+    {
+      "fn_id": "M01.F01.I01",
+      "name": "菜单屏页面",
+      "type": "页面",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "name": "拒载牌组策略红字报因",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F01.I03",
+      "name": "开始按钮",
+      "type": "按钮",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I01",
+      "name": "牌组选择",
+      "type": "按钮",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I02",
+      "name": "对手策略选择与校验闸",
+      "type": "查询",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F02.I03",
+      "name": "种子显示与确定性开局",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M01.F03.I01",
+      "name": "最近成绩读取展示",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "name": "战斗屏页面",
+      "type": "页面",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "name": "账本流滚动列表",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F01.I03",
+      "name": "出牌攻击结束回合按钮",
+      "type": "按钮",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F02.I01",
+      "name": "造局 start",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F02.I02",
+      "name": "apply_action 唯一改状态入口",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F02.I03",
+      "name": "终判口径收敛",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03.I01",
+      "name": "卡表校验与加载",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03.I02",
+      "name": "效果解释器",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03.I03",
+      "name": "账本权威",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F03.I04",
+      "name": "回合状态机",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04.I01",
+      "name": "策略加载校验",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04.I02",
+      "name": "decide 三分支决策",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F04.I03",
+      "name": "view 信息面裁剪投影",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M02.F05.I01",
+      "name": "mulberry32 与 channel 派生",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "name": "结算屏页面",
+      "type": "页面",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "name": "独立重放对账审计",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I03",
+      "name": "对账结果红绿报告",
+      "type": "报表",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F01.I04",
+      "name": "再来一局与回菜单按钮",
+      "type": "按钮",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F02.I01",
+      "name": "追加式成绩册",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M03.F02.I02",
+      "name": "本地持久档读写",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "name": "核心卡池",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "name": "牌组集",
+      "type": "接口",
+      "status": "已上线"
+    },
+    {
+      "fn_id": "M04.F01.I03",
+      "name": "对手策略集",
+      "type": "接口",
+      "status": "已上线"
+    }
+  ],
+  "trace": [],
+  "source_index": [
+    {
+      "fn_id": "M01.F01.I01",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I02",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M01.F01.I03",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M01.F02.I01",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M01.F02.I02",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M01.F02.I03",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M01.F03.I01",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I01",
+      "source_paths": [
+        "scripts\\battle_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I02",
+      "source_paths": [
+        "scripts\\battle_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F01.I03",
+      "source_paths": [
+        "scripts\\battle_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F02.I01",
+      "source_paths": [
+        "scripts\\core\\battle.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F02.I02",
+      "source_paths": [
+        "scripts\\core\\battle.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F02.I03",
+      "source_paths": [
+        "scripts\\core\\battle.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F03.I01",
+      "source_paths": [
+        "scripts\\core\\cards.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F03.I02",
+      "source_paths": [
+        "scripts\\core\\effects.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F03.I03",
+      "source_paths": [
+        "scripts\\core\\ledger.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F03.I04",
+      "source_paths": [
+        "scripts\\core\\turn_machine.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F04.I01",
+      "source_paths": [
+        "scripts\\core\\opponent.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F04.I02",
+      "source_paths": [
+        "scripts\\core\\opponent.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F04.I03",
+      "source_paths": [
+        "scripts\\core\\opponent.gd"
+      ]
+    },
+    {
+      "fn_id": "M02.F05.I01",
+      "source_paths": [
+        "scripts\\core\\rng.gd"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I01",
+      "source_paths": [
+        "scripts\\result_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I02",
+      "source_paths": [
+        "scripts\\core\\auditor.gd"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I03",
+      "source_paths": [
+        "scripts\\result_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M03.F01.I04",
+      "source_paths": [
+        "scripts\\result_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M03.F02.I01",
+      "source_paths": [
+        "scripts\\scorebook.gd"
+      ]
+    },
+    {
+      "fn_id": "M03.F02.I02",
+      "source_paths": [
+        "scripts\\file_storage.gd"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I01",
+      "source_paths": [
+        "scripts\\core\\cards.gd"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I02",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    },
+    {
+      "fn_id": "M04.F01.I03",
+      "source_paths": [
+        "scripts\\menu_view.gd"
+      ]
+    }
+  ]
+}
